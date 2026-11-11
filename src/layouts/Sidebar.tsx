@@ -17,6 +17,8 @@ import {
   FiChevronRight,
   FiPieChart,
   FiLogOut,
+  FiTag,
+  FiUserCheck,
 } from 'react-icons/fi';
 import { appImages } from '@/constants/app-infor';
 
@@ -34,7 +36,16 @@ const menuItems: ItemType<MenuItemType>[] = [
       { key: '/categories', label: 'Danh mục' },
     ],
   },
+  {
+    key: '/marketing',
+    label: 'Tiếp thị & khuyến mãi',
+    icon: <FiTag className="w-4 h-4" />,
+    children: [
+      { key: '/banners', label: 'Quản lý Banner' },
+    ],
+  },
   { key: '/customers', label: 'Quản lý khách hàng', icon: <FiUsers className="w-4 h-4" /> },
+  { key: '/users', label: 'Quản lý người dùng', icon: <FiUserCheck className="w-4 h-4" /> },
   { key: '/analytics', label: 'Thống kê & Báo cáo', icon: <FiPieChart className="w-4 h-4" /> },
   { key: '/roles', label: 'Phân quyền & Vai trò', icon: <FiShield className="w-4 h-4" /> },
   { key: '/settings', label: 'Cài đặt hệ thống', icon: <FiSettings className="w-4 h-4" /> },

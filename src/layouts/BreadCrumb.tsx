@@ -22,7 +22,8 @@ const pathNameMap: Record<string, string> = {
   history: 'Lịch sử',
   inventory: 'Kho hàng',
   users: 'Nhân viên',
-  banners: 'Banner quảng cáo',
+  marketing: 'Tiếp thị & khuyến mãi',
+  banners: 'Quản lý Banner',
 };
 
 const isIdSegment = (segment: string) => {

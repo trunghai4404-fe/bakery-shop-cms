@@ -3,6 +3,7 @@ import { message } from 'antd';
 import { CategoriesApi } from '../api/categories.api';
 import type { CategoriesParams, CreateCategory, UpdateCategory } from '../type';
 import { QUERY_KEY } from '@/constants/queryKey';
+import { getErrorMessage } from '@/lib/helper';
 
 export const useCategories = (params: CategoriesParams) => {
   return useQuery({
@@ -83,11 +84,11 @@ export const useCreateCategory = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CATEGORIES] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PARENT_CATEGORIES] });
       } else {
-        message.error('Tạo danh mục thất bại');
+        message.error(getErrorMessage(res, 'Tạo danh mục thất bại'));
       }
     },
     onError: (err: any) => {
-      message.error(err?.message || 'Có lỗi xảy ra khi tạo danh mục!');
+      message.error(getErrorMessage(err, 'Có lỗi xảy ra khi tạo danh mục!'));
     },
   });
 };
@@ -106,11 +107,11 @@ export const useUpdateCategory = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CATEGORY_DETAIL, variables.id] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PARENT_CATEGORIES] });
       } else {
-        message.error(res.message || 'Cập nhật danh mục thất bại!');
+        message.error(getErrorMessage(res, 'Cập nhật danh mục thất bại!'));
       }
     },
     onError: (err: any) => {
-      message.error(err?.message || 'Có lỗi xảy ra khi cập nhật danh mục!');
+      message.error(getErrorMessage(err, 'Có lỗi xảy ra khi cập nhật danh mục!'));
     },
   });
 };
@@ -127,11 +128,11 @@ export const useToggleCategoryActive = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CATEGORIES] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CATEGORY_DETAIL, variables.id] });
       } else {
-        message.error('Cập nhật trạng thái thất bại');
+        message.error(getErrorMessage(res, 'Cập nhật trạng thái thất bại'));
       }
     },
-    onError: () => {
-      message.error('Có lỗi xảy ra khi cập nhật trạng thái!');
+    onError: (err: any) => {
+      message.error(getErrorMessage(err, 'Có lỗi xảy ra khi cập nhật trạng thái!'));
     },
   });
 };
@@ -147,11 +148,11 @@ export const useDeleteCategory = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.CATEGORIES] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PARENT_CATEGORIES] });
       } else {
-        message.error('Xóa danh mục thất bại');
+        message.error(getErrorMessage(res, 'Xóa danh mục thất bại'));
       }
     },
-    onError: () => {
-      message.error('Có lỗi xảy ra khi xóa danh mục!');
+    onError: (err: any) => {
+      message.error(getErrorMessage(err, 'Có lỗi xảy ra khi xóa danh mục!'));
     },
   });
 };

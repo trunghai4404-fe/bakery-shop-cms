@@ -96,12 +96,11 @@ export const useCreateProduct = () => {
         message.success('Tạo sản phẩm mới thành công!');
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PRODUCTS] });
       } else {
-        message.error(res.message || 'Tạo sản phẩm thất bại!');
+        message.error(getErrorMessage(res, 'Tạo sản phẩm thất bại!'));
       }
     },
     onError: (err: any) => {
-      const msg = getErrorMessage(err, 'Tạo sản phẩm thất bại!')
-      message.error(msg);
+      message.error(getErrorMessage(err, 'Tạo sản phẩm thất bại!'));
     },
   });
 };
@@ -118,12 +117,11 @@ export const useUpdateProduct = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PRODUCTS] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PRODUCT_DETAIL, variables.id] });
       } else {
-        message.error(res.message || 'Cập nhật sản phẩm thất bại!');
+        message.error(getErrorMessage(res, 'Cập nhật sản phẩm thất bại!'));
       }
     },
     onError: (err: any) => {
-      const msg = getErrorMessage(err, 'Cập nhật sản phẩm thất bại!')
-      message.error(msg);
+      message.error(getErrorMessage(err, 'Cập nhật sản phẩm thất bại!'));
     },
   });
 };
@@ -140,12 +138,11 @@ export const useToggleProductActive = () => {
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PRODUCTS] });
         queryClient.invalidateQueries({ queryKey: [QUERY_KEY.PRODUCT_DETAIL, variables.id] });
       } else {
-        message.error(res.message || 'Cập nhật trạng thái thất bại!');
+        message.error(getErrorMessage(res, 'Cập nhật trạng thái thất bại!'));
       }
     },
     onError: (err: any) => {
-      const msg = getErrorMessage(err, 'Cập nhật trạng thái thất bại!')
-      message.error(msg);
+      message.error(getErrorMessage(err, 'Cập nhật trạng thái thất bại!'));
     },
   });
 };

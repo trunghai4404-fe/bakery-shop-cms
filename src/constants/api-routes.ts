@@ -13,4 +13,8 @@ export const ApiRoutes = {
     CATEGORIES: `${BASE_URL}/categories`,
     PRODUCTS: `${BASE_URL}/products`,
     CONTENTS: `${BASE_URL}/contents`,
+    BANNERS: `${BASE_URL}/banners`,
+    ROLES: `${BASE_URL}/roles`,
+    PERMISSIONS: `${BASE_URL}/permissions`,
+    USERS: `${BASE_URL}/users`,
 };

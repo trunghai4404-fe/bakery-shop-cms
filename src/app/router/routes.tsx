@@ -6,6 +6,9 @@ import { lazy } from 'react';
 import CategoryPage from '@/features/categories/pages/CategoryPage';
 import ProductPage from '@/features/products/pages/ProductPage';
 import ProductDetail from '@/features/products/pages/ProductDetail';
+import BannerPage from '@/features/banners/pages/BannerPage';
+import RolePage from '@/features/roles/pages/RolePage';
+import UserPage from '@/features/users/pages/UserPage';
 
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'));
 const LoginPage = lazy(() => import('@/features/login/LoginPage'));
@@ -54,6 +57,10 @@ export const routes: RouteObject[] = [
         element: <CategoryPage />,
       },
       {
+        path: 'banners',
+        element: <BannerPage />,
+      },
+      {
         path: 'customers',
         element: (
           <div className="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/30">
@@ -64,12 +71,11 @@ export const routes: RouteObject[] = [
       },
       {
         path: 'roles',
-        element: (
-          <div className="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/30">
-            <h1 className="text-xl font-bold">Phân quyền & Vai trò</h1>
-            <p className="text-sm text-on-surface-variant mt-1">Cấu hình vai trò nhân viên & quyền truy cập.</p>
-          </div>
-        ),
+        element: <RolePage />,
+      },
+      {
+        path: 'users',
+        element: <UserPage />,
       },
       {
         path: 'settings',

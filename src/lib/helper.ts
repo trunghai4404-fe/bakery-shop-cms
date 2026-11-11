@@ -78,12 +78,28 @@ export const formatCurrency = (amount?: number | null, fallback: string = '0 ₫
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
 };
 
-export const getErrorMessage = (error: any, fallBackMsg: string = "Có lỗi xảy ra") => {
+interface ApiErrorLike {
+  code?: string;
+  errorCode?: string;
+  errors?: Array<{ code?: string; fieldName?: string; description?: string }>;
+  response?: {
+    data?: {
+      code?: string;
+      errorCode?: string;
+      errors?: Array<{ code?: string; fieldName?: string; description?: string }>;
+    };
+  };
+}
+
+export const getErrorMessage = (error: unknown, fallBackMsg: string = 'Có lỗi xảy ra') => {
+  const err = error as ApiErrorLike | undefined;
   const errorCode =
-    error?.errors?.[0]?.code ||
-    error?.response?.data?.errors?.[0]?.code ||
-    error?.errorCode ||
-    error?.response?.data?.errorCode;
+    err?.errors?.[0]?.code ||
+    err?.response?.data?.errors?.[0]?.code ||
+    err?.errorCode ||
+    err?.response?.data?.errorCode ||
+    err?.code ||
+    err?.response?.data?.code;
 
   if (!errorCode) {
     return fallBackMsg;
@@ -98,10 +114,24 @@ export const getErrorMessage = (error: any, fallBackMsg: string = "Có lỗi x�
       return 'Slug sản phẩm đã tồn tại';
     case ERROR_CODES.PRODUCT_SKU_ALREADY_EXISTS:
       return 'SKU sản phẩm đã tồn tại';
+    case ERROR_CODES.CATEGORY_NOT_FOUND:
+      return 'Không tìm thấy danh mục';
+    case ERROR_CODES.CATEGORY_SLUG_ALREADY_EXISTS:
+      return 'Slug danh mục đã tồn tại';
+    case ERROR_CODES.BANNER_NOT_FOUND:
+      return 'Không tìm thấy banner';
+    case ERROR_CODES.ROLE_NOT_FOUND:
+      return 'Không tìm thấy vai trò';
+    case ERROR_CODES.ROLE_ALREADY_EXISTS:
+      return 'Mã vai trò đã tồn tại';
+    case ERROR_CODES.USER_NOT_FOUND:
+      return 'Không tìm thấy người dùng';
+    case ERROR_CODES.CONFLICT:
+      return 'Không thể xóa vai trò mặc định của hệ thống';
     case ERROR_CODES.UNAUTHORIZED:
       return 'Không có quyền truy cập';
     case ERROR_CODES.FORBIDDEN:
-      return 'Không có quyền';
+      return 'Không có quyền thực hiện thao tác';
     default:
       return fallBackMsg;
   }
