@@ -48,6 +48,10 @@ export function AppProvider({ children }: Props) {
               Layout: {
                 siderBg: '#FCF7F3',
               },
+              Steps: {
+                iconSize: 40,
+                iconSizeSM: 40,
+              },
             },
           }}
         >

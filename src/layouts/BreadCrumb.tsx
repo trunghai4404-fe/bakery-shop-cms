@@ -4,6 +4,7 @@ import { FiHome, FiChevronRight } from 'react-icons/fi';
 
 const pathNameMap: Record<string, string> = {
   orders: 'Đơn hàng',
+  stores: 'Cửa hàng',
   products: 'Sản phẩm',
   categories: 'Danh mục sản phẩm',
   customers: 'Khách hàng',

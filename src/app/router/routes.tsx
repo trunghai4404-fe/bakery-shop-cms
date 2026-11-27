@@ -9,6 +9,8 @@ import ProductDetail from '@/features/products/pages/ProductDetail';
 import BannerPage from '@/features/banners/pages/BannerPage';
 import RolePage from '@/features/roles/pages/RolePage';
 import UserPage from '@/features/users/pages/UserPage';
+import OrderPage from '@/features/orders/pages/OrderPage';
+import StorePage from '@/features/stores/pages/StorePage';
 
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'));
 const LoginPage = lazy(() => import('@/features/login/LoginPage'));
@@ -28,12 +30,11 @@ export const routes: RouteObject[] = [
       },
       {
         path: 'orders',
-        element: (
-          <div className="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/30">
-            <h1 className="text-xl font-bold">Quản lý đơn hàng</h1>
-            <p className="text-sm text-on-surface-variant mt-1">Danh sách tất cả đơn hàng trong hệ thống.</p>
-          </div>
-        ),
+        element: <OrderPage />,
+      },
+      {
+        path: 'stores',
+        element: <StorePage />,
       },
       {
         path: 'products',

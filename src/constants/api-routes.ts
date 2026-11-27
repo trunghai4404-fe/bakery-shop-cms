@@ -17,4 +17,9 @@ export const ApiRoutes = {
     ROLES: `${BASE_URL}/roles`,
     PERMISSIONS: `${BASE_URL}/permissions`,
     USERS: `${BASE_URL}/users`,
+    ORDERS: `${BASE_URL}/orders`,
+    STORES: `${BASE_URL}/stores`,
+    LOCATIONS: `${BASE_URL}/locations`,
+    PAYMENT_METHODS: `${BASE_URL}/payment-methods`,
+    SHIPPING_METHODS: `${BASE_URL}/shipping-methods`,
 };

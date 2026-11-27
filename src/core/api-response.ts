@@ -26,9 +26,9 @@ export class ApiResponse<T = unknown> {
 
         return new ApiResponse<T>(
             rawData?.data !== undefined ? rawData.data : rawData,
-            rawData?.success ?? true,
+            rawData?.success ?? rawData?.isSuccess ?? true,
             rawData?.message,
-            rawData?.code,
+            rawData?.code ?? rawData?.statusCode,
             rawData?.errors,
         );
     }

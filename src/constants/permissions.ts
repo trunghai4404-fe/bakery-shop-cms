@@ -4,6 +4,11 @@ export const PERMISSIONS = {
     PRODUCT_UPDATE: 'product:update',
     PRODUCT_DELETE: 'product:delete',
 
-    ORDER_VIEW: 'order:view',
-    ORDER_UPDATE: 'order:update',
+    ORDER_VIEW: 'Order.View',
+    ORDER_UPDATE: 'Order.Update',
+
+    STORE_VIEW: 'Store.View',
+    STORE_CREATE: 'Store.Create',
+    STORE_UPDATE: 'Store.Update',
+    STORE_DELETE: 'Store.Delete',
 } as const;

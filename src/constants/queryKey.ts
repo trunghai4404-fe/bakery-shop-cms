@@ -13,5 +13,15 @@ export const QUERY_KEY = {
     ROLES: "roles",
     ROLE_DETAIL: "role_detail",
     PERMISSIONS: "permissions",
+    ORDERS: "orders",
+    ORDER_DETAIL: "order_detail",
+    ORDER_SUMMARY: "order_summary",
+    ORDER_STATISTICS: "order_statistics",
+    STORES: "stores",
+    STORE_DETAIL: "store_detail",
+    LOCATION_PROVINCES: "location_provinces",
+    LOCATION_WARDS: "location_wards",
+    PAYMENT_METHODS: "payment_methods",
+    SHIPPING_METHODS: "shipping_methods",
 };
 

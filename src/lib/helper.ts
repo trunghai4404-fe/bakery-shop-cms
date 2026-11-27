@@ -126,6 +126,32 @@ export const getErrorMessage = (error: unknown, fallBackMsg: string = 'Có lỗi
       return 'Mã vai trò đã tồn tại';
     case ERROR_CODES.USER_NOT_FOUND:
       return 'Không tìm thấy người dùng';
+    case ERROR_CODES.ORDER_NOT_FOUND:
+      return 'Không tìm thấy đơn hàng';
+    case ERROR_CODES.INVALID_ORDER_STATUS:
+      return 'Trạng thái đơn hàng không hợp lệ';
+    case ERROR_CODES.INVALID_ORDER_STATUS_TRANSITION:
+      return 'Không thể chuyển sang trạng thái đơn hàng này';
+    case ERROR_CODES.INVALID_PAYMENT_STATUS:
+      return 'Trạng thái thanh toán không hợp lệ';
+    case ERROR_CODES.CANCEL_REASON_REQUIRED:
+      return 'Vui lòng nhập lý do hủy đơn hàng';
+    case ERROR_CODES.PAYMENT_METHOD_NOT_FOUND:
+      return 'Không tìm thấy phương thức thanh toán';
+    case ERROR_CODES.SHIPPING_METHOD_NOT_FOUND:
+      return 'Không tìm thấy phương thức vận chuyển';
+    case ERROR_CODES.INVALID_STORE:
+      return 'Thông tin cửa hàng không hợp lệ';
+    case ERROR_CODES.INVALID_STORE_LOCATION:
+      return 'Tọa độ cửa hàng không hợp lệ';
+    case ERROR_CODES.INVALID_PROVINCE:
+      return 'Tỉnh/Thành phố không hợp lệ hoặc không hoạt động';
+    case ERROR_CODES.INVALID_WARD:
+      return 'Phường/Xã không hợp lệ hoặc không thuộc Tỉnh/Thành phố đã chọn';
+    case ERROR_CODES.STORE_ID_REQUIRED:
+      return 'Vui lòng chọn cửa hàng trước khi tạo đơn hàng';
+    case ERROR_CODES.STORE_NOT_FOUND:
+      return 'Không tìm thấy cửa hàng hoặc cửa hàng đã ngừng hoạt động';
     case ERROR_CODES.CONFLICT:
       return 'Không thể xóa vai trò mặc định của hệ thống';
     case ERROR_CODES.UNAUTHORIZED:
